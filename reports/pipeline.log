@@ -1,0 +1,643 @@
+[2026-06-30 19:25:47] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\pipeline.log
+[2026-06-30 19:25:47] INFO [data_loader.py:24] - Loading raw dataset from data/raw/student_performance_dataset.csv
+[2026-06-30 19:25:47] INFO [data_loader.py:30] - Dataset loaded successfully with shape: (708, 10)
+[2026-06-30 19:25:47] INFO [data_loader.py:40] - === DATA DIAGNOSTICS ===
+[2026-06-30 19:25:47] INFO [data_loader.py:41] - Dataset columns: ['Student_ID', 'Gender', 'Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Parental_Education_Level', 'Internet_Access_at_Home', 'Extracurricular_Activities', 'Final_Exam_Score', 'Pass_Fail']
+[2026-06-30 19:25:47] INFO [data_loader.py:42] - Dataset shape: (708, 10)
+[2026-06-30 19:25:47] INFO [data_loader.py:43] - First 3 rows:
+  Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+0       S147    Male                    31        68.267841                86              High School                     Yes                        Yes                63      Pass
+1       S136    Male                    16        78.222927                73                      PhD                      No                         No                50      Fail
+2       S209  Female                    21        87.525096                74                      PhD                     Yes                         No                55      Fail
+[2026-06-30 19:25:47] INFO [data_loader.py:44] - Last 3 rows:
+    Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+705       S473    Male                    25        98.384969                75                Bachelors                     Yes                         No                57      Fail
+706       S307  Female                    21        96.148012                84                Bachelors                     Yes                         No                65      Pass
+707       S046  Female                    22        80.404392                93                Bachelors                     Yes                         No                55      Fail
+[2026-06-30 19:25:47] INFO [data_loader.py:48] - Data types:
+ - Student_ID: object
+ - Gender: object
+ - Study_Hours_per_Week: int64
+ - Attendance_Rate: float64
+ - Past_Exam_Scores: int64
+ - Parental_Education_Level: object
+ - Internet_Access_at_Home: object
+ - Extracurricular_Activities: object
+ - Final_Exam_Score: int64
+ - Pass_Fail: object
+[2026-06-30 19:25:47] INFO [data_loader.py:53] - Missing values count per column:
+ - Student_ID: 0
+ - Gender: 0
+ - Study_Hours_per_Week: 0
+ - Attendance_Rate: 0
+ - Past_Exam_Scores: 0
+ - Parental_Education_Level: 0
+ - Internet_Access_at_Home: 0
+ - Extracurricular_Activities: 0
+ - Final_Exam_Score: 0
+ - Pass_Fail: 0
+[2026-06-30 19:25:47] INFO [data_loader.py:57] - Total exact duplicate rows: 208
+[2026-06-30 19:25:47] INFO [data_loader.py:62] - Total student records: 708 (Unique Student_IDs: 500)
+[2026-06-30 19:25:47] INFO [data_loader.py:69] - Unique values for categorical column 'Gender': ['Male', 'Female']
+[2026-06-30 19:25:47] INFO [data_loader.py:69] - Unique values for categorical column 'Parental_Education_Level': ['High School', 'PhD', 'Bachelors', 'Masters']
+[2026-06-30 19:25:47] INFO [data_loader.py:69] - Unique values for categorical column 'Internet_Access_at_Home': ['Yes', 'No']
+[2026-06-30 19:25:47] INFO [data_loader.py:69] - Unique values for categorical column 'Extracurricular_Activities': ['Yes', 'No']
+[2026-06-30 19:25:47] INFO [data_loader.py:69] - Unique values for categorical column 'Pass_Fail': ['Pass', 'Fail']
+[2026-06-30 19:25:47] INFO [data_loader.py:72] - Descriptive statistics for numerical variables:
+       Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores  Final_Exam_Score
+count            708.000000       708.000000        708.000000        708.000000
+mean              26.132768        78.107722         77.871469         58.771186
+std                8.877727        13.802802         14.402739          6.705877
+min               10.000000        50.116970         50.000000         50.000000
+25%               19.000000        67.550094         65.000000         52.000000
+50%               27.000000        79.363046         79.000000         59.500000
+75%               34.000000        89.504232         91.000000         64.000000
+max               39.000000        99.967675        100.000000         77.000000
+[2026-06-30 19:25:47] INFO [data_loader.py:93] - Dropping exact duplicates before splitting to prevent data leakage
+[2026-06-30 19:25:47] INFO [data_loader.py:95] - Shape before duplicate drop: (708, 10), shape after: (500, 10)
+[2026-06-30 19:25:47] INFO [data_loader.py:97] - Splitting dataset into train (80%) and test (20%) sets
+[2026-06-30 19:25:47] INFO [data_loader.py:106] - Saved raw train split to data/processed\train_raw.csv (shape: (400, 10))
+[2026-06-30 19:25:47] INFO [data_loader.py:107] - Saved raw test split to data/processed\test_raw.csv (shape: (100, 10))
+[2026-06-30 19:28:33] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\pipeline.log
+[2026-06-30 19:29:31] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\pipeline.log
+[2026-06-30 19:30:03] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\pipeline.log
+[2026-06-30 19:30:05] INFO [main.py:160] - =========================================
+[2026-06-30 19:30:05] INFO [main.py:161] - 🎓 STARTING STUDENT PERFORMANCE PIPELINE
+[2026-06-30 19:30:05] INFO [main.py:162] - =========================================
+[2026-06-30 19:30:05] INFO [data_loader.py:24] - Loading raw dataset from data/raw/student_performance_dataset.csv
+[2026-06-30 19:30:05] INFO [data_loader.py:30] - Dataset loaded successfully with shape: (708, 10)
+[2026-06-30 19:30:05] INFO [data_loader.py:40] - === DATA DIAGNOSTICS ===
+[2026-06-30 19:30:05] INFO [data_loader.py:41] - Dataset columns: ['Student_ID', 'Gender', 'Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Parental_Education_Level', 'Internet_Access_at_Home', 'Extracurricular_Activities', 'Final_Exam_Score', 'Pass_Fail']
+[2026-06-30 19:30:05] INFO [data_loader.py:42] - Dataset shape: (708, 10)
+[2026-06-30 19:30:05] INFO [data_loader.py:43] - First 3 rows:
+  Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+0       S147    Male                    31        68.267841                86              High School                     Yes                        Yes                63      Pass
+1       S136    Male                    16        78.222927                73                      PhD                      No                         No                50      Fail
+2       S209  Female                    21        87.525096                74                      PhD                     Yes                         No                55      Fail
+[2026-06-30 19:30:05] INFO [data_loader.py:44] - Last 3 rows:
+    Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+705       S473    Male                    25        98.384969                75                Bachelors                     Yes                         No                57      Fail
+706       S307  Female                    21        96.148012                84                Bachelors                     Yes                         No                65      Pass
+707       S046  Female                    22        80.404392                93                Bachelors                     Yes                         No                55      Fail
+[2026-06-30 19:30:05] INFO [data_loader.py:48] - Data types:
+ - Student_ID: object
+ - Gender: object
+ - Study_Hours_per_Week: int64
+ - Attendance_Rate: float64
+ - Past_Exam_Scores: int64
+ - Parental_Education_Level: object
+ - Internet_Access_at_Home: object
+ - Extracurricular_Activities: object
+ - Final_Exam_Score: int64
+ - Pass_Fail: object
+[2026-06-30 19:30:05] INFO [data_loader.py:53] - Missing values count per column:
+ - Student_ID: 0
+ - Gender: 0
+ - Study_Hours_per_Week: 0
+ - Attendance_Rate: 0
+ - Past_Exam_Scores: 0
+ - Parental_Education_Level: 0
+ - Internet_Access_at_Home: 0
+ - Extracurricular_Activities: 0
+ - Final_Exam_Score: 0
+ - Pass_Fail: 0
+[2026-06-30 19:30:05] INFO [data_loader.py:57] - Total exact duplicate rows: 208
+[2026-06-30 19:30:05] INFO [data_loader.py:62] - Total student records: 708 (Unique Student_IDs: 500)
+[2026-06-30 19:30:05] INFO [data_loader.py:69] - Unique values for categorical column 'Gender': ['Male', 'Female']
+[2026-06-30 19:30:05] INFO [data_loader.py:69] - Unique values for categorical column 'Parental_Education_Level': ['High School', 'PhD', 'Bachelors', 'Masters']
+[2026-06-30 19:30:05] INFO [data_loader.py:69] - Unique values for categorical column 'Internet_Access_at_Home': ['Yes', 'No']
+[2026-06-30 19:30:05] INFO [data_loader.py:69] - Unique values for categorical column 'Extracurricular_Activities': ['Yes', 'No']
+[2026-06-30 19:30:05] INFO [data_loader.py:69] - Unique values for categorical column 'Pass_Fail': ['Pass', 'Fail']
+[2026-06-30 19:30:05] INFO [data_loader.py:72] - Descriptive statistics for numerical variables:
+       Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores  Final_Exam_Score
+count            708.000000       708.000000        708.000000        708.000000
+mean              26.132768        78.107722         77.871469         58.771186
+std                8.877727        13.802802         14.402739          6.705877
+min               10.000000        50.116970         50.000000         50.000000
+25%               19.000000        67.550094         65.000000         52.000000
+50%               27.000000        79.363046         79.000000         59.500000
+75%               34.000000        89.504232         91.000000         64.000000
+max               39.000000        99.967675        100.000000         77.000000
+[2026-06-30 19:30:05] INFO [data_loader.py:93] - Dropping exact duplicates before splitting to prevent data leakage
+[2026-06-30 19:30:05] INFO [data_loader.py:95] - Shape before duplicate drop: (708, 10), shape after: (500, 10)
+[2026-06-30 19:30:05] INFO [data_loader.py:97] - Splitting dataset into train (80%) and test (20%) sets
+[2026-06-30 19:30:05] INFO [data_loader.py:106] - Saved raw train split to data/processed\train_raw.csv (shape: (400, 10))
+[2026-06-30 19:30:05] INFO [data_loader.py:107] - Saved raw test split to data/processed\test_raw.csv (shape: (100, 10))
+[2026-06-30 19:30:05] INFO [main.py:175] - Simulating Sleep_Hours for training and testing splits...
+[2026-06-30 19:30:05] INFO [preprocessing.py:53] - Simulated Sleep_Hours feature successfully (Mean: 7.36, Std: 0.85)
+[2026-06-30 19:30:05] INFO [preprocessing.py:53] - Simulated Sleep_Hours feature successfully (Mean: 7.29, Std: 0.95)
+[2026-06-30 19:30:05] INFO [preprocessing.py:74] - Outlier bounds for 'Study_Hours_per_Week': Lower=-7.38, Upper=57.62
+[2026-06-30 19:30:05] INFO [preprocessing.py:74] - Outlier bounds for 'Attendance_Rate': Lower=33.16, Upper=120.66
+[2026-06-30 19:30:05] INFO [preprocessing.py:74] - Outlier bounds for 'Past_Exam_Scores': Lower=23.00, Upper=127.00
+[2026-06-30 19:30:05] INFO [preprocessing.py:74] - Outlier bounds for 'Sleep_Hours': Lower=5.15, Upper=9.55
+[2026-06-30 19:30:05] INFO [utils.py:60] - Successfully saved artifact to: models\outlier_bounds.pkl
+[2026-06-30 19:30:05] INFO [preprocessing.py:105] - Capping 6 outliers in column 'Sleep_Hours'
+[2026-06-30 19:30:05] INFO [preprocessing.py:105] - Capping 2 outliers in column 'Sleep_Hours'
+[2026-06-30 19:30:05] INFO [feature_engineering.py:31] - Fitting FeatureEngineer parameters on training data...
+[2026-06-30 19:30:05] INFO [feature_engineering.py:42] - Parental Education level past exam means: {'Bachelors': 74.7872340425532, 'High School': 76.99074074074075, 'Masters': 74.53191489361703, 'PhD': 73.75961538461539}
+[2026-06-30 19:30:05] INFO [utils.py:60] - Successfully saved artifact to: models\feature_engineering_params.pkl
+[2026-06-30 19:30:05] INFO [feature_engineering.py:74] - Creating 8 engineered features...
+[2026-06-30 19:30:05] INFO [feature_engineering.py:133] - Engineered features created. Data shape is now: (400, 19)
+[2026-06-30 19:30:05] INFO [feature_engineering.py:74] - Creating 8 engineered features...
+[2026-06-30 19:30:05] INFO [feature_engineering.py:133] - Engineered features created. Data shape is now: (100, 19)
+[2026-06-30 19:30:05] INFO [preprocessing.py:144] - Encoded categorical variables successfully.
+[2026-06-30 19:30:05] INFO [preprocessing.py:144] - Encoded categorical variables successfully.
+[2026-06-30 19:30:05] INFO [utils.py:60] - Successfully saved artifact to: models\scaler.pkl
+[2026-06-30 19:30:05] INFO [preprocessing.py:161] - Fitted StandardScaler on columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 19:30:05] INFO [preprocessing.py:186] - Scaled numerical columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 19:30:05] INFO [preprocessing.py:186] - Scaled numerical columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 19:30:05] INFO [main.py:215] - Saved final preprocessed train set to data/processed/train.csv (shape: (400, 18))
+[2026-06-30 19:30:05] INFO [main.py:216] - Saved final preprocessed test set to data/processed/test.csv (shape: (100, 18))
+[2026-06-30 19:30:05] INFO [main.py:34] - Running feature selection analysis...
+[2026-06-30 19:30:06] INFO [main.py:70] - Feature Selection Comparison Table:
+                       Feature  Abs_Correlation  Mutual_Info  RF_Importance     F_Score  RFE_Rank
+0            Consistency_Score         0.570130     0.227922       0.225409  191.671607         2
+1           Weekly_Study_Index         0.534480     0.165482       0.219935  159.164805         1
+2            Performance_Trend         0.492003     0.111515       0.188128  127.112359         1
+3             Past_Exam_Scores         0.491570     0.129022       0.121521  126.817363         1
+4    Academic_Engagement_Score         0.364746     0.121887       0.057820   61.075110         5
+5              Attendance_Rate         0.410001     0.068879       0.048478   80.423435         1
+6             Study_Efficiency         0.096906     0.065700       0.031172    3.772945         3
+7                  Sleep_Hours         0.093313     0.000000       0.031024    3.495985         8
+8    Study_to_Attendance_Ratio         0.135175     0.089669       0.025386    7.407672        10
+9     Parental_Education_Level         0.017873     0.036312       0.015126    0.127177         9
+10        Study_Hours_per_Week         0.386512     0.091051       0.012621   69.900257         6
+11     Internet_Access_at_Home         0.064836     0.027727       0.005889    1.680134         1
+12         Attendance_Category         0.397587     0.101877       0.005435   74.726455         7
+13     Previous_Grade_Category         0.482699     0.184126       0.005030  120.903745         4
+14                      Gender         0.006199     0.004915       0.004617    0.015296        12
+15  Extracurricular_Activities         0.066160     0.000000       0.002410    1.749755        11
+[2026-06-30 19:30:06] INFO [visualization.py:51] - Generating all 20 EDA and feature plots...
+[2026-06-30 19:30:07] INFO [visualization.py:42] - Saved plot: images\1_histogram_final_score.png
+[2026-06-30 19:30:07] INFO [visualization.py:42] - Saved plot: images\2_kde_study_hours.png
+[2026-06-30 19:30:08] INFO [visualization.py:42] - Saved plot: images\3_boxplot_parental_education.png
+[2026-06-30 19:30:09] INFO [visualization.py:42] - Saved plot: images\4_violinplot_gender.png
+[2026-06-30 19:30:09] INFO [visualization.py:42] - Saved plot: images\5_countplot_parental_education.png
+[2026-06-30 19:30:09] INFO [visualization.py:42] - Saved plot: images\6_piechart_pass_fail.png
+[2026-06-30 19:30:10] INFO [visualization.py:42] - Saved plot: images\7_correlation_heatmap.png
+[2026-06-30 19:30:11] INFO [visualization.py:42] - Saved plot: images\8_scatter_study_vs_final.png
+[2026-06-30 19:30:18] INFO [visualization.py:155] - Saved plot: 9_pairplot.png
+[2026-06-30 19:30:19] INFO [visualization.py:42] - Saved plot: images\10_regplot_attendance_vs_final.png
+[2026-06-30 19:30:21] INFO [visualization.py:170] - Saved plot: 11_jointplot_study_attendance.png
+[2026-06-30 19:30:22] INFO [visualization.py:42] - Saved plot: images\12_dist_past_exam_scores.png
+[2026-06-30 19:30:23] INFO [visualization.py:42] - Saved plot: images\13_swarm_extracurricular.png
+[2026-06-30 19:30:24] INFO [visualization.py:42] - Saved plot: images\14_stripplot_internet.png
+[2026-06-30 19:30:26] INFO [visualization.py:42] - Saved plot: images\15_rf_feature_importance.png
+[2026-06-30 19:30:27] INFO [visualization.py:42] - Saved plot: images\16_correlation_with_target.png
+[2026-06-30 19:30:28] INFO [visualization.py:42] - Saved plot: images\17_study_hours_vs_score_reg.png
+[2026-06-30 19:30:28] INFO [visualization.py:42] - Saved plot: images\18_attendance_vs_score_reg.png
+[2026-06-30 19:30:29] INFO [visualization.py:42] - Saved plot: images\19_past_scores_vs_score.png
+[2026-06-30 19:30:30] INFO [visualization.py:42] - Saved plot: images\20_sleep_hours_vs_score.png
+[2026-06-30 19:30:30] INFO [visualization.py:259] - Successfully generated all 20 visualizations in directory 'images'
+[2026-06-30 19:30:30] INFO [train.py:43] - XGBoost not available. Skipping.
+[2026-06-30 19:30:30] INFO [train.py:51] - LightGBM not available. Skipping.
+[2026-06-30 19:30:30] INFO [train.py:58] - CatBoost not available. Skipping.
+[2026-06-30 19:30:30] INFO [train.py:64] - Running 5-fold cross-validation on all base models...
+[2026-06-30 19:30:38] INFO [train.py:70] -  - Linear Regression Average CV R2: 0.5502
+[2026-06-30 19:30:44] INFO [train.py:70] -  - Ridge Regression Average CV R2: 0.5533
+[2026-06-30 19:30:52] INFO [train.py:70] -  - Lasso Regression Average CV R2: 0.5558
+[2026-06-30 19:30:52] INFO [train.py:70] -  - ElasticNet Average CV R2: 0.5581
+[2026-06-30 19:30:53] INFO [train.py:70] -  - Decision Tree Average CV R2: 0.3716
+[2026-06-30 19:30:54] INFO [train.py:70] -  - Random Forest Average CV R2: 0.5404
+[2026-06-30 19:30:55] INFO [train.py:70] -  - Extra Trees Average CV R2: 0.5260
+[2026-06-30 19:30:55] INFO [train.py:70] -  - Gradient Boosting Average CV R2: 0.5391
+[2026-06-30 19:30:56] INFO [train.py:70] -  - AdaBoost Average CV R2: 0.4892
+[2026-06-30 19:30:56] INFO [train.py:77] - Training baseline models on the training set...
+[2026-06-30 19:30:56] INFO [train.py:82] -  - Trained Linear Regression
+[2026-06-30 19:30:56] INFO [train.py:82] -  - Trained Ridge Regression
+[2026-06-30 19:30:56] INFO [train.py:82] -  - Trained Lasso Regression
+[2026-06-30 19:30:56] INFO [train.py:82] -  - Trained ElasticNet
+[2026-06-30 19:30:56] INFO [train.py:82] -  - Trained Decision Tree
+[2026-06-30 19:30:57] INFO [train.py:82] -  - Trained Random Forest
+[2026-06-30 19:30:57] INFO [train.py:82] -  - Trained Extra Trees
+[2026-06-30 19:30:58] INFO [train.py:82] -  - Trained Gradient Boosting
+[2026-06-30 19:30:58] INFO [train.py:82] -  - Trained AdaBoost
+[2026-06-30 19:30:58] INFO [train.py:89] - Starting hyperparameter tuning with GridSearchCV...
+[2026-06-30 19:30:58] INFO [train.py:121] - Tuning Random Forest...
+[2026-06-30 19:31:10] INFO [train.py:131] - Best parameters for Random Forest: {'max_depth': 5, 'min_samples_split': 2, 'n_estimators': 200}
+[2026-06-30 19:31:10] INFO [train.py:132] - Best CV R2 for Random Forest: 0.5559
+[2026-06-30 19:31:10] INFO [train.py:121] - Tuning Gradient Boosting...
+[2026-06-30 19:31:16] INFO [train.py:131] - Best parameters for Gradient Boosting: {'learning_rate': 0.01, 'max_depth': 3, 'n_estimators': 200}
+[2026-06-30 19:31:16] INFO [train.py:132] - Best CV R2 for Gradient Boosting: 0.5449
+[2026-06-30 19:31:16] INFO [train.py:121] - Tuning Extra Trees...
+[2026-06-30 19:31:21] INFO [train.py:131] - Best parameters for Extra Trees: {'max_depth': 5, 'min_samples_split': 10, 'n_estimators': 200}
+[2026-06-30 19:31:21] INFO [train.py:132] - Best CV R2 for Extra Trees: 0.5741
+[2026-06-30 19:31:21] INFO [evaluate.py:77] - Generated model comparison table sorted by R2:
+                      Model     MAE      MSE    RMSE      R2  Adjusted_R2    MAPE
+0          Lasso Regression  3.0069  14.0745  3.7516  0.5745       0.4924  5.3729
+1                ElasticNet  3.0165  14.1861  3.7664  0.5711       0.4884  5.3872
+2         Linear Regression  3.0738  14.5040  3.8084  0.5615       0.4770  5.4933
+3          Ridge Regression  3.0702  14.5096  3.8091  0.5613       0.4768  5.4853
+4         Tuned Extra Trees  2.9539  15.3649  3.9198  0.5355       0.4459  5.2241
+5   Tuned Gradient Boosting  3.0849  15.4783  3.9342  0.5320       0.4418  5.4587
+6       Tuned Random Forest  3.0096  16.1640  4.0204  0.5113       0.4171  5.3118
+7             Random Forest  3.0643  17.0154  4.1250  0.4856       0.3864  5.4129
+8                  AdaBoost  3.5081  17.3147  4.1611  0.4765       0.3756  6.3500
+9         Gradient Boosting  3.2090  18.5831  4.3108  0.4382       0.3299  5.6441
+10              Extra Trees  3.2888  20.8305  4.5640  0.3702       0.2488  5.8035
+11            Decision Tree  3.7854  28.8221  5.3686  0.1286      -0.0394  6.6970
+[2026-06-30 19:31:22] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_7_model_comparison_chart.png
+[2026-06-30 19:31:22] INFO [main.py:267] - Selected BEST performing model: Lasso Regression with Test R2 = 0.5745
+[2026-06-30 19:31:22] INFO [train.py:144] - Packaging best model 'Lasso Regression' and preprocessing assets...
+[2026-06-30 19:31:22] INFO [utils.py:60] - Successfully saved artifact to: models\best_model.pkl
+[2026-06-30 19:31:22] INFO [train.py:162] - Complete prediction pack saved successfully to: models\best_model.pkl
+[2026-06-30 19:31:23] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_1_actual_vs_predicted.png
+[2026-06-30 19:31:23] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_2_residual_plot.png
+[2026-06-30 19:31:24] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_3_prediction_error.png
+[2026-06-30 19:31:24] INFO [evaluate.py:122] - Computing learning curve for Lasso Regression...
+[2026-06-30 19:31:25] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_4_learning_curve.png
+[2026-06-30 19:31:25] INFO [evaluate.py:149] - Computing validation curve for Lasso Regression on param 'alpha'...
+[2026-06-30 19:31:26] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_5_validation_curve.png
+[2026-06-30 19:31:26] INFO [evaluate.py:175] - Computing permutation feature importance on test data...
+[2026-06-30 19:31:27] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_6_permutation_importance.png
+[2026-06-30 19:31:27] INFO [main.py:79] - Generating performance report...
+[2026-06-30 19:32:04] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\pipeline.log
+[2026-06-30 19:32:06] INFO [main.py:175] - =========================================
+[2026-06-30 19:32:06] INFO [main.py:176] - 🎓 STARTING STUDENT PERFORMANCE PIPELINE
+[2026-06-30 19:32:06] INFO [main.py:177] - =========================================
+[2026-06-30 19:32:06] INFO [data_loader.py:24] - Loading raw dataset from data/raw/student_performance_dataset.csv
+[2026-06-30 19:32:06] INFO [data_loader.py:30] - Dataset loaded successfully with shape: (708, 10)
+[2026-06-30 19:32:06] INFO [data_loader.py:40] - === DATA DIAGNOSTICS ===
+[2026-06-30 19:32:06] INFO [data_loader.py:41] - Dataset columns: ['Student_ID', 'Gender', 'Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Parental_Education_Level', 'Internet_Access_at_Home', 'Extracurricular_Activities', 'Final_Exam_Score', 'Pass_Fail']
+[2026-06-30 19:32:06] INFO [data_loader.py:42] - Dataset shape: (708, 10)
+[2026-06-30 19:32:06] INFO [data_loader.py:43] - First 3 rows:
+  Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+0       S147    Male                    31        68.267841                86              High School                     Yes                        Yes                63      Pass
+1       S136    Male                    16        78.222927                73                      PhD                      No                         No                50      Fail
+2       S209  Female                    21        87.525096                74                      PhD                     Yes                         No                55      Fail
+[2026-06-30 19:32:06] INFO [data_loader.py:44] - Last 3 rows:
+    Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+705       S473    Male                    25        98.384969                75                Bachelors                     Yes                         No                57      Fail
+706       S307  Female                    21        96.148012                84                Bachelors                     Yes                         No                65      Pass
+707       S046  Female                    22        80.404392                93                Bachelors                     Yes                         No                55      Fail
+[2026-06-30 19:32:06] INFO [data_loader.py:48] - Data types:
+ - Student_ID: object
+ - Gender: object
+ - Study_Hours_per_Week: int64
+ - Attendance_Rate: float64
+ - Past_Exam_Scores: int64
+ - Parental_Education_Level: object
+ - Internet_Access_at_Home: object
+ - Extracurricular_Activities: object
+ - Final_Exam_Score: int64
+ - Pass_Fail: object
+[2026-06-30 19:32:06] INFO [data_loader.py:53] - Missing values count per column:
+ - Student_ID: 0
+ - Gender: 0
+ - Study_Hours_per_Week: 0
+ - Attendance_Rate: 0
+ - Past_Exam_Scores: 0
+ - Parental_Education_Level: 0
+ - Internet_Access_at_Home: 0
+ - Extracurricular_Activities: 0
+ - Final_Exam_Score: 0
+ - Pass_Fail: 0
+[2026-06-30 19:32:06] INFO [data_loader.py:57] - Total exact duplicate rows: 208
+[2026-06-30 19:32:06] INFO [data_loader.py:62] - Total student records: 708 (Unique Student_IDs: 500)
+[2026-06-30 19:32:06] INFO [data_loader.py:69] - Unique values for categorical column 'Gender': ['Male', 'Female']
+[2026-06-30 19:32:06] INFO [data_loader.py:69] - Unique values for categorical column 'Parental_Education_Level': ['High School', 'PhD', 'Bachelors', 'Masters']
+[2026-06-30 19:32:06] INFO [data_loader.py:69] - Unique values for categorical column 'Internet_Access_at_Home': ['Yes', 'No']
+[2026-06-30 19:32:06] INFO [data_loader.py:69] - Unique values for categorical column 'Extracurricular_Activities': ['Yes', 'No']
+[2026-06-30 19:32:06] INFO [data_loader.py:69] - Unique values for categorical column 'Pass_Fail': ['Pass', 'Fail']
+[2026-06-30 19:32:06] INFO [data_loader.py:72] - Descriptive statistics for numerical variables:
+       Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores  Final_Exam_Score
+count            708.000000       708.000000        708.000000        708.000000
+mean              26.132768        78.107722         77.871469         58.771186
+std                8.877727        13.802802         14.402739          6.705877
+min               10.000000        50.116970         50.000000         50.000000
+25%               19.000000        67.550094         65.000000         52.000000
+50%               27.000000        79.363046         79.000000         59.500000
+75%               34.000000        89.504232         91.000000         64.000000
+max               39.000000        99.967675        100.000000         77.000000
+[2026-06-30 19:32:06] INFO [data_loader.py:93] - Dropping exact duplicates before splitting to prevent data leakage
+[2026-06-30 19:32:06] INFO [data_loader.py:95] - Shape before duplicate drop: (708, 10), shape after: (500, 10)
+[2026-06-30 19:32:06] INFO [data_loader.py:97] - Splitting dataset into train (80%) and test (20%) sets
+[2026-06-30 19:32:06] INFO [data_loader.py:106] - Saved raw train split to data/processed\train_raw.csv (shape: (400, 10))
+[2026-06-30 19:32:06] INFO [data_loader.py:107] - Saved raw test split to data/processed\test_raw.csv (shape: (100, 10))
+[2026-06-30 19:32:06] INFO [main.py:190] - Simulating Sleep_Hours for training and testing splits...
+[2026-06-30 19:32:06] INFO [preprocessing.py:53] - Simulated Sleep_Hours feature successfully (Mean: 7.36, Std: 0.85)
+[2026-06-30 19:32:06] INFO [preprocessing.py:53] - Simulated Sleep_Hours feature successfully (Mean: 7.29, Std: 0.95)
+[2026-06-30 19:32:06] INFO [preprocessing.py:74] - Outlier bounds for 'Study_Hours_per_Week': Lower=-7.38, Upper=57.62
+[2026-06-30 19:32:06] INFO [preprocessing.py:74] - Outlier bounds for 'Attendance_Rate': Lower=33.16, Upper=120.66
+[2026-06-30 19:32:06] INFO [preprocessing.py:74] - Outlier bounds for 'Past_Exam_Scores': Lower=23.00, Upper=127.00
+[2026-06-30 19:32:06] INFO [preprocessing.py:74] - Outlier bounds for 'Sleep_Hours': Lower=5.15, Upper=9.55
+[2026-06-30 19:32:06] INFO [utils.py:60] - Successfully saved artifact to: models\outlier_bounds.pkl
+[2026-06-30 19:32:06] INFO [preprocessing.py:105] - Capping 6 outliers in column 'Sleep_Hours'
+[2026-06-30 19:32:06] INFO [preprocessing.py:105] - Capping 2 outliers in column 'Sleep_Hours'
+[2026-06-30 19:32:06] INFO [feature_engineering.py:31] - Fitting FeatureEngineer parameters on training data...
+[2026-06-30 19:32:06] INFO [feature_engineering.py:42] - Parental Education level past exam means: {'Bachelors': 74.7872340425532, 'High School': 76.99074074074075, 'Masters': 74.53191489361703, 'PhD': 73.75961538461539}
+[2026-06-30 19:32:06] INFO [utils.py:60] - Successfully saved artifact to: models\feature_engineering_params.pkl
+[2026-06-30 19:32:06] INFO [feature_engineering.py:74] - Creating 8 engineered features...
+[2026-06-30 19:32:06] INFO [feature_engineering.py:133] - Engineered features created. Data shape is now: (400, 19)
+[2026-06-30 19:32:06] INFO [feature_engineering.py:74] - Creating 8 engineered features...
+[2026-06-30 19:32:06] INFO [feature_engineering.py:133] - Engineered features created. Data shape is now: (100, 19)
+[2026-06-30 19:32:06] INFO [preprocessing.py:144] - Encoded categorical variables successfully.
+[2026-06-30 19:32:06] INFO [preprocessing.py:144] - Encoded categorical variables successfully.
+[2026-06-30 19:32:06] INFO [utils.py:60] - Successfully saved artifact to: models\scaler.pkl
+[2026-06-30 19:32:06] INFO [preprocessing.py:161] - Fitted StandardScaler on columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 19:32:06] INFO [preprocessing.py:186] - Scaled numerical columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 19:32:06] INFO [preprocessing.py:186] - Scaled numerical columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 19:32:06] INFO [main.py:230] - Saved final preprocessed train set to data/processed/train.csv (shape: (400, 18))
+[2026-06-30 19:32:06] INFO [main.py:231] - Saved final preprocessed test set to data/processed/test.csv (shape: (100, 18))
+[2026-06-30 19:32:06] INFO [main.py:34] - Running feature selection analysis...
+[2026-06-30 19:32:07] INFO [main.py:70] - Feature Selection Comparison Table:
+                       Feature  Abs_Correlation  Mutual_Info  RF_Importance     F_Score  RFE_Rank
+0            Consistency_Score         0.570130     0.227922       0.225409  191.671607         2
+1           Weekly_Study_Index         0.534480     0.165482       0.219935  159.164805         1
+2            Performance_Trend         0.492003     0.111515       0.188128  127.112359         1
+3             Past_Exam_Scores         0.491570     0.129022       0.121521  126.817363         1
+4    Academic_Engagement_Score         0.364746     0.121887       0.057820   61.075110         5
+5              Attendance_Rate         0.410001     0.068879       0.048478   80.423435         1
+6             Study_Efficiency         0.096906     0.065700       0.031172    3.772945         3
+7                  Sleep_Hours         0.093313     0.000000       0.031024    3.495985         8
+8    Study_to_Attendance_Ratio         0.135175     0.089669       0.025386    7.407672        10
+9     Parental_Education_Level         0.017873     0.036312       0.015126    0.127177         9
+10        Study_Hours_per_Week         0.386512     0.091051       0.012621   69.900257         6
+11     Internet_Access_at_Home         0.064836     0.027727       0.005889    1.680134         1
+12         Attendance_Category         0.397587     0.101877       0.005435   74.726455         7
+13     Previous_Grade_Category         0.482699     0.184126       0.005030  120.903745         4
+14                      Gender         0.006199     0.004915       0.004617    0.015296        12
+15  Extracurricular_Activities         0.066160     0.000000       0.002410    1.749755        11
+[2026-06-30 19:32:07] INFO [visualization.py:51] - Generating all 20 EDA and feature plots...
+[2026-06-30 19:32:08] INFO [visualization.py:42] - Saved plot: images\1_histogram_final_score.png
+[2026-06-30 19:32:08] INFO [visualization.py:42] - Saved plot: images\2_kde_study_hours.png
+[2026-06-30 19:32:09] INFO [visualization.py:42] - Saved plot: images\3_boxplot_parental_education.png
+[2026-06-30 19:32:09] INFO [visualization.py:42] - Saved plot: images\4_violinplot_gender.png
+[2026-06-30 19:32:09] INFO [visualization.py:42] - Saved plot: images\5_countplot_parental_education.png
+[2026-06-30 19:32:10] INFO [visualization.py:42] - Saved plot: images\6_piechart_pass_fail.png
+[2026-06-30 19:32:11] INFO [visualization.py:42] - Saved plot: images\7_correlation_heatmap.png
+[2026-06-30 19:32:11] INFO [visualization.py:42] - Saved plot: images\8_scatter_study_vs_final.png
+[2026-06-30 19:32:18] INFO [visualization.py:155] - Saved plot: 9_pairplot.png
+[2026-06-30 19:32:19] INFO [visualization.py:42] - Saved plot: images\10_regplot_attendance_vs_final.png
+[2026-06-30 19:32:20] INFO [visualization.py:170] - Saved plot: 11_jointplot_study_attendance.png
+[2026-06-30 19:32:20] INFO [visualization.py:42] - Saved plot: images\12_dist_past_exam_scores.png
+[2026-06-30 19:32:21] INFO [visualization.py:42] - Saved plot: images\13_swarm_extracurricular.png
+[2026-06-30 19:32:21] INFO [visualization.py:42] - Saved plot: images\14_stripplot_internet.png
+[2026-06-30 19:32:23] INFO [visualization.py:42] - Saved plot: images\15_rf_feature_importance.png
+[2026-06-30 19:32:24] INFO [visualization.py:42] - Saved plot: images\16_correlation_with_target.png
+[2026-06-30 19:32:24] INFO [visualization.py:42] - Saved plot: images\17_study_hours_vs_score_reg.png
+[2026-06-30 19:32:25] INFO [visualization.py:42] - Saved plot: images\18_attendance_vs_score_reg.png
+[2026-06-30 19:32:26] INFO [visualization.py:42] - Saved plot: images\19_past_scores_vs_score.png
+[2026-06-30 19:32:26] INFO [visualization.py:42] - Saved plot: images\20_sleep_hours_vs_score.png
+[2026-06-30 19:32:26] INFO [visualization.py:259] - Successfully generated all 20 visualizations in directory 'images'
+[2026-06-30 19:32:26] INFO [train.py:43] - XGBoost not available. Skipping.
+[2026-06-30 19:32:26] INFO [train.py:51] - LightGBM not available. Skipping.
+[2026-06-30 19:32:26] INFO [train.py:58] - CatBoost not available. Skipping.
+[2026-06-30 19:32:26] INFO [train.py:64] - Running 5-fold cross-validation on all base models...
+[2026-06-30 19:32:34] INFO [train.py:70] -  - Linear Regression Average CV R2: 0.5502
+[2026-06-30 19:32:40] INFO [train.py:70] -  - Ridge Regression Average CV R2: 0.5533
+[2026-06-30 19:32:45] INFO [train.py:70] -  - Lasso Regression Average CV R2: 0.5558
+[2026-06-30 19:32:45] INFO [train.py:70] -  - ElasticNet Average CV R2: 0.5581
+[2026-06-30 19:32:45] INFO [train.py:70] -  - Decision Tree Average CV R2: 0.3716
+[2026-06-30 19:32:46] INFO [train.py:70] -  - Random Forest Average CV R2: 0.5404
+[2026-06-30 19:32:47] INFO [train.py:70] -  - Extra Trees Average CV R2: 0.5260
+[2026-06-30 19:32:48] INFO [train.py:70] -  - Gradient Boosting Average CV R2: 0.5391
+[2026-06-30 19:32:49] INFO [train.py:70] -  - AdaBoost Average CV R2: 0.4892
+[2026-06-30 19:32:49] INFO [train.py:77] - Training baseline models on the training set...
+[2026-06-30 19:32:49] INFO [train.py:82] -  - Trained Linear Regression
+[2026-06-30 19:32:49] INFO [train.py:82] -  - Trained Ridge Regression
+[2026-06-30 19:32:49] INFO [train.py:82] -  - Trained Lasso Regression
+[2026-06-30 19:32:49] INFO [train.py:82] -  - Trained ElasticNet
+[2026-06-30 19:32:49] INFO [train.py:82] -  - Trained Decision Tree
+[2026-06-30 19:32:49] INFO [train.py:82] -  - Trained Random Forest
+[2026-06-30 19:32:50] INFO [train.py:82] -  - Trained Extra Trees
+[2026-06-30 19:32:50] INFO [train.py:82] -  - Trained Gradient Boosting
+[2026-06-30 19:32:50] INFO [train.py:82] -  - Trained AdaBoost
+[2026-06-30 19:32:50] INFO [train.py:89] - Starting hyperparameter tuning with GridSearchCV...
+[2026-06-30 19:32:50] INFO [train.py:121] - Tuning Random Forest...
+[2026-06-30 19:33:03] INFO [train.py:131] - Best parameters for Random Forest: {'max_depth': 5, 'min_samples_split': 2, 'n_estimators': 200}
+[2026-06-30 19:33:03] INFO [train.py:132] - Best CV R2 for Random Forest: 0.5559
+[2026-06-30 19:33:03] INFO [train.py:121] - Tuning Gradient Boosting...
+[2026-06-30 19:33:09] INFO [train.py:131] - Best parameters for Gradient Boosting: {'learning_rate': 0.01, 'max_depth': 3, 'n_estimators': 200}
+[2026-06-30 19:33:09] INFO [train.py:132] - Best CV R2 for Gradient Boosting: 0.5449
+[2026-06-30 19:33:09] INFO [train.py:121] - Tuning Extra Trees...
+[2026-06-30 19:33:14] INFO [train.py:131] - Best parameters for Extra Trees: {'max_depth': 5, 'min_samples_split': 10, 'n_estimators': 200}
+[2026-06-30 19:33:14] INFO [train.py:132] - Best CV R2 for Extra Trees: 0.5741
+[2026-06-30 19:33:15] INFO [evaluate.py:77] - Generated model comparison table sorted by R2:
+                      Model     MAE      MSE    RMSE      R2  Adjusted_R2    MAPE
+0          Lasso Regression  3.0069  14.0745  3.7516  0.5745       0.4924  5.3729
+1                ElasticNet  3.0165  14.1861  3.7664  0.5711       0.4884  5.3872
+2         Linear Regression  3.0738  14.5040  3.8084  0.5615       0.4770  5.4933
+3          Ridge Regression  3.0702  14.5096  3.8091  0.5613       0.4768  5.4853
+4         Tuned Extra Trees  2.9539  15.3649  3.9198  0.5355       0.4459  5.2241
+5   Tuned Gradient Boosting  3.0849  15.4783  3.9342  0.5320       0.4418  5.4587
+6       Tuned Random Forest  3.0096  16.1640  4.0204  0.5113       0.4171  5.3118
+7             Random Forest  3.0643  17.0154  4.1250  0.4856       0.3864  5.4129
+8                  AdaBoost  3.5081  17.3147  4.1611  0.4765       0.3756  6.3500
+9         Gradient Boosting  3.2090  18.5831  4.3108  0.4382       0.3299  5.6441
+10              Extra Trees  3.2888  20.8305  4.5640  0.3702       0.2488  5.8035
+11            Decision Tree  3.7854  28.8221  5.3686  0.1286      -0.0394  6.6970
+[2026-06-30 19:33:16] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_7_model_comparison_chart.png
+[2026-06-30 19:33:16] INFO [main.py:282] - Selected BEST performing model: Lasso Regression with Test R2 = 0.5745
+[2026-06-30 19:33:16] INFO [train.py:144] - Packaging best model 'Lasso Regression' and preprocessing assets...
+[2026-06-30 19:33:16] INFO [utils.py:60] - Successfully saved artifact to: models\best_model.pkl
+[2026-06-30 19:33:16] INFO [train.py:162] - Complete prediction pack saved successfully to: models\best_model.pkl
+[2026-06-30 19:33:17] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_1_actual_vs_predicted.png
+[2026-06-30 19:33:17] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_2_residual_plot.png
+[2026-06-30 19:33:18] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_3_prediction_error.png
+[2026-06-30 19:33:18] INFO [evaluate.py:122] - Computing learning curve for Lasso Regression...
+[2026-06-30 19:33:19] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_4_learning_curve.png
+[2026-06-30 19:33:19] INFO [evaluate.py:149] - Computing validation curve for Lasso Regression on param 'alpha'...
+[2026-06-30 19:33:21] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_5_validation_curve.png
+[2026-06-30 19:33:21] INFO [evaluate.py:175] - Computing permutation feature importance on test data...
+[2026-06-30 19:33:22] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_6_permutation_importance.png
+[2026-06-30 19:33:22] INFO [main.py:79] - Generating performance report...
+[2026-06-30 19:33:22] INFO [main.py:170] - Saved performance report to: reports\performance_report.md
+[2026-06-30 19:33:22] INFO [main.py:325] - =========================================
+[2026-06-30 19:33:22] INFO [main.py:326] - 🎉 PIPELINE COMPLETED SUCCESSFULLY!
+[2026-06-30 19:33:22] INFO [main.py:327] - =========================================
+[2026-06-30 20:17:37] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\pipeline.log
+[2026-06-30 20:17:38] INFO [main.py:175] - =========================================
+[2026-06-30 20:17:38] INFO [main.py:176] - 🎓 STARTING STUDENT PERFORMANCE PIPELINE
+[2026-06-30 20:17:38] INFO [main.py:177] - =========================================
+[2026-06-30 20:17:38] INFO [data_loader.py:24] - Loading raw dataset from data/raw/student_performance_dataset.csv
+[2026-06-30 20:17:38] INFO [data_loader.py:30] - Dataset loaded successfully with shape: (708, 10)
+[2026-06-30 20:17:38] INFO [data_loader.py:40] - === DATA DIAGNOSTICS ===
+[2026-06-30 20:17:38] INFO [data_loader.py:41] - Dataset columns: ['Student_ID', 'Gender', 'Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Parental_Education_Level', 'Internet_Access_at_Home', 'Extracurricular_Activities', 'Final_Exam_Score', 'Pass_Fail']
+[2026-06-30 20:17:38] INFO [data_loader.py:42] - Dataset shape: (708, 10)
+[2026-06-30 20:17:39] INFO [data_loader.py:43] - First 3 rows:
+  Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+0       S147    Male                    31        68.267841                86              High School                     Yes                        Yes                63      Pass
+1       S136    Male                    16        78.222927                73                      PhD                      No                         No                50      Fail
+2       S209  Female                    21        87.525096                74                      PhD                     Yes                         No                55      Fail
+[2026-06-30 20:17:39] INFO [data_loader.py:44] - Last 3 rows:
+    Student_ID  Gender  Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores Parental_Education_Level Internet_Access_at_Home Extracurricular_Activities  Final_Exam_Score Pass_Fail
+705       S473    Male                    25        98.384969                75                Bachelors                     Yes                         No                57      Fail
+706       S307  Female                    21        96.148012                84                Bachelors                     Yes                         No                65      Pass
+707       S046  Female                    22        80.404392                93                Bachelors                     Yes                         No                55      Fail
+[2026-06-30 20:17:39] INFO [data_loader.py:48] - Data types:
+ - Student_ID: object
+ - Gender: object
+ - Study_Hours_per_Week: int64
+ - Attendance_Rate: float64
+ - Past_Exam_Scores: int64
+ - Parental_Education_Level: object
+ - Internet_Access_at_Home: object
+ - Extracurricular_Activities: object
+ - Final_Exam_Score: int64
+ - Pass_Fail: object
+[2026-06-30 20:17:39] INFO [data_loader.py:53] - Missing values count per column:
+ - Student_ID: 0
+ - Gender: 0
+ - Study_Hours_per_Week: 0
+ - Attendance_Rate: 0
+ - Past_Exam_Scores: 0
+ - Parental_Education_Level: 0
+ - Internet_Access_at_Home: 0
+ - Extracurricular_Activities: 0
+ - Final_Exam_Score: 0
+ - Pass_Fail: 0
+[2026-06-30 20:17:39] INFO [data_loader.py:57] - Total exact duplicate rows: 208
+[2026-06-30 20:17:39] INFO [data_loader.py:62] - Total student records: 708 (Unique Student_IDs: 500)
+[2026-06-30 20:17:39] INFO [data_loader.py:69] - Unique values for categorical column 'Gender': ['Male', 'Female']
+[2026-06-30 20:17:39] INFO [data_loader.py:69] - Unique values for categorical column 'Parental_Education_Level': ['High School', 'PhD', 'Bachelors', 'Masters']
+[2026-06-30 20:17:39] INFO [data_loader.py:69] - Unique values for categorical column 'Internet_Access_at_Home': ['Yes', 'No']
+[2026-06-30 20:17:39] INFO [data_loader.py:69] - Unique values for categorical column 'Extracurricular_Activities': ['Yes', 'No']
+[2026-06-30 20:17:39] INFO [data_loader.py:69] - Unique values for categorical column 'Pass_Fail': ['Pass', 'Fail']
+[2026-06-30 20:17:39] INFO [data_loader.py:72] - Descriptive statistics for numerical variables:
+       Study_Hours_per_Week  Attendance_Rate  Past_Exam_Scores  Final_Exam_Score
+count            708.000000       708.000000        708.000000        708.000000
+mean              26.132768        78.107722         77.871469         58.771186
+std                8.877727        13.802802         14.402739          6.705877
+min               10.000000        50.116970         50.000000         50.000000
+25%               19.000000        67.550094         65.000000         52.000000
+50%               27.000000        79.363046         79.000000         59.500000
+75%               34.000000        89.504232         91.000000         64.000000
+max               39.000000        99.967675        100.000000         77.000000
+[2026-06-30 20:17:39] INFO [data_loader.py:93] - Dropping exact duplicates before splitting to prevent data leakage
+[2026-06-30 20:17:39] INFO [data_loader.py:95] - Shape before duplicate drop: (708, 10), shape after: (500, 10)
+[2026-06-30 20:17:39] INFO [data_loader.py:97] - Splitting dataset into train (80%) and test (20%) sets
+[2026-06-30 20:17:39] INFO [data_loader.py:106] - Saved raw train split to data/processed\train_raw.csv (shape: (400, 10))
+[2026-06-30 20:17:39] INFO [data_loader.py:107] - Saved raw test split to data/processed\test_raw.csv (shape: (100, 10))
+[2026-06-30 20:17:39] INFO [main.py:190] - Simulating Sleep_Hours for training and testing splits...
+[2026-06-30 20:17:39] INFO [preprocessing.py:53] - Simulated Sleep_Hours feature successfully (Mean: 7.36, Std: 0.85)
+[2026-06-30 20:17:39] INFO [preprocessing.py:53] - Simulated Sleep_Hours feature successfully (Mean: 7.29, Std: 0.95)
+[2026-06-30 20:17:39] INFO [preprocessing.py:74] - Outlier bounds for 'Study_Hours_per_Week': Lower=-7.38, Upper=57.62
+[2026-06-30 20:17:39] INFO [preprocessing.py:74] - Outlier bounds for 'Attendance_Rate': Lower=33.16, Upper=120.66
+[2026-06-30 20:17:39] INFO [preprocessing.py:74] - Outlier bounds for 'Past_Exam_Scores': Lower=23.00, Upper=127.00
+[2026-06-30 20:17:39] INFO [preprocessing.py:74] - Outlier bounds for 'Sleep_Hours': Lower=5.15, Upper=9.55
+[2026-06-30 20:17:39] INFO [utils.py:60] - Successfully saved artifact to: models\outlier_bounds.pkl
+[2026-06-30 20:17:39] INFO [preprocessing.py:105] - Capping 6 outliers in column 'Sleep_Hours'
+[2026-06-30 20:17:39] INFO [preprocessing.py:105] - Capping 2 outliers in column 'Sleep_Hours'
+[2026-06-30 20:17:39] INFO [feature_engineering.py:31] - Fitting FeatureEngineer parameters on training data...
+[2026-06-30 20:17:39] INFO [feature_engineering.py:42] - Parental Education level past exam means: {'Bachelors': 74.7872340425532, 'High School': 76.99074074074075, 'Masters': 74.53191489361703, 'PhD': 73.75961538461539}
+[2026-06-30 20:17:39] INFO [utils.py:60] - Successfully saved artifact to: models\feature_engineering_params.pkl
+[2026-06-30 20:17:39] INFO [feature_engineering.py:74] - Creating 8 engineered features...
+[2026-06-30 20:17:39] INFO [feature_engineering.py:133] - Engineered features created. Data shape is now: (400, 19)
+[2026-06-30 20:17:39] INFO [feature_engineering.py:74] - Creating 8 engineered features...
+[2026-06-30 20:17:39] INFO [feature_engineering.py:133] - Engineered features created. Data shape is now: (100, 19)
+[2026-06-30 20:17:39] INFO [preprocessing.py:144] - Encoded categorical variables successfully.
+[2026-06-30 20:17:39] INFO [preprocessing.py:144] - Encoded categorical variables successfully.
+[2026-06-30 20:17:39] INFO [utils.py:60] - Successfully saved artifact to: models\scaler.pkl
+[2026-06-30 20:17:39] INFO [preprocessing.py:161] - Fitted StandardScaler on columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 20:17:39] INFO [preprocessing.py:186] - Scaled numerical columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 20:17:39] INFO [preprocessing.py:186] - Scaled numerical columns: ['Study_Hours_per_Week', 'Attendance_Rate', 'Past_Exam_Scores', 'Sleep_Hours', 'Study_Efficiency', 'Study_to_Attendance_Ratio', 'Performance_Trend', 'Consistency_Score', 'Academic_Engagement_Score', 'Weekly_Study_Index']
+[2026-06-30 20:17:39] INFO [main.py:230] - Saved final preprocessed train set to data/processed/train.csv (shape: (400, 18))
+[2026-06-30 20:17:39] INFO [main.py:231] - Saved final preprocessed test set to data/processed/test.csv (shape: (100, 18))
+[2026-06-30 20:17:39] INFO [main.py:34] - Running feature selection analysis...
+[2026-06-30 20:17:40] INFO [main.py:70] - Feature Selection Comparison Table:
+                       Feature  Abs_Correlation  Mutual_Info  RF_Importance     F_Score  RFE_Rank
+0            Consistency_Score         0.570130     0.227922       0.225409  191.671607         2
+1           Weekly_Study_Index         0.534480     0.165482       0.219935  159.164805         1
+2            Performance_Trend         0.492003     0.111515       0.188128  127.112359         1
+3             Past_Exam_Scores         0.491570     0.129022       0.121521  126.817363         1
+4    Academic_Engagement_Score         0.364746     0.121887       0.057820   61.075110         5
+5              Attendance_Rate         0.410001     0.068879       0.048478   80.423435         1
+6             Study_Efficiency         0.096906     0.065700       0.031172    3.772945         3
+7                  Sleep_Hours         0.093313     0.000000       0.031024    3.495985         8
+8    Study_to_Attendance_Ratio         0.135175     0.089669       0.025386    7.407672        10
+9     Parental_Education_Level         0.017873     0.036312       0.015126    0.127177         9
+10        Study_Hours_per_Week         0.386512     0.091051       0.012621   69.900257         6
+11     Internet_Access_at_Home         0.064836     0.027727       0.005889    1.680134         1
+12         Attendance_Category         0.397587     0.101877       0.005435   74.726455         7
+13     Previous_Grade_Category         0.482699     0.184126       0.005030  120.903745         4
+14                      Gender         0.006199     0.004915       0.004617    0.015296        12
+15  Extracurricular_Activities         0.066160     0.000000       0.002410    1.749755        11
+[2026-06-30 20:17:40] INFO [visualization.py:51] - Generating all 20 EDA and feature plots...
+[2026-06-30 20:17:41] INFO [visualization.py:42] - Saved plot: images\1_histogram_final_score.png
+[2026-06-30 20:17:41] INFO [visualization.py:42] - Saved plot: images\2_kde_study_hours.png
+[2026-06-30 20:17:42] INFO [visualization.py:42] - Saved plot: images\3_boxplot_parental_education.png
+[2026-06-30 20:17:42] INFO [visualization.py:42] - Saved plot: images\4_violinplot_gender.png
+[2026-06-30 20:17:42] INFO [visualization.py:42] - Saved plot: images\5_countplot_parental_education.png
+[2026-06-30 20:17:43] INFO [visualization.py:42] - Saved plot: images\6_piechart_pass_fail.png
+[2026-06-30 20:17:43] INFO [visualization.py:42] - Saved plot: images\7_correlation_heatmap.png
+[2026-06-30 20:17:44] INFO [visualization.py:42] - Saved plot: images\8_scatter_study_vs_final.png
+[2026-06-30 20:17:51] INFO [visualization.py:155] - Saved plot: 9_pairplot.png
+[2026-06-30 20:17:52] INFO [visualization.py:42] - Saved plot: images\10_regplot_attendance_vs_final.png
+[2026-06-30 20:17:53] INFO [visualization.py:170] - Saved plot: 11_jointplot_study_attendance.png
+[2026-06-30 20:17:53] INFO [visualization.py:42] - Saved plot: images\12_dist_past_exam_scores.png
+[2026-06-30 20:17:54] INFO [visualization.py:42] - Saved plot: images\13_swarm_extracurricular.png
+[2026-06-30 20:17:54] INFO [visualization.py:42] - Saved plot: images\14_stripplot_internet.png
+[2026-06-30 20:17:56] INFO [visualization.py:42] - Saved plot: images\15_rf_feature_importance.png
+[2026-06-30 20:17:56] INFO [visualization.py:42] - Saved plot: images\16_correlation_with_target.png
+[2026-06-30 20:17:57] INFO [visualization.py:42] - Saved plot: images\17_study_hours_vs_score_reg.png
+[2026-06-30 20:17:58] INFO [visualization.py:42] - Saved plot: images\18_attendance_vs_score_reg.png
+[2026-06-30 20:17:59] INFO [visualization.py:42] - Saved plot: images\19_past_scores_vs_score.png
+[2026-06-30 20:17:59] INFO [visualization.py:42] - Saved plot: images\20_sleep_hours_vs_score.png
+[2026-06-30 20:17:59] INFO [visualization.py:259] - Successfully generated all 20 visualizations in directory 'images'
+[2026-06-30 20:17:59] INFO [train.py:43] - XGBoost not available. Skipping.
+[2026-06-30 20:17:59] INFO [train.py:51] - LightGBM not available. Skipping.
+[2026-06-30 20:17:59] INFO [train.py:58] - CatBoost not available. Skipping.
+[2026-06-30 20:17:59] INFO [train.py:64] - Running 5-fold cross-validation on all base models...
+[2026-06-30 20:18:06] INFO [train.py:70] -  - Linear Regression Average CV R2: 0.5502
+[2026-06-30 20:18:11] INFO [train.py:70] -  - Ridge Regression Average CV R2: 0.5533
+[2026-06-30 20:18:15] INFO [train.py:70] -  - Lasso Regression Average CV R2: 0.5558
+[2026-06-30 20:18:15] INFO [train.py:70] -  - ElasticNet Average CV R2: 0.5581
+[2026-06-30 20:18:15] INFO [train.py:70] -  - Decision Tree Average CV R2: 0.3716
+[2026-06-30 20:18:16] INFO [train.py:70] -  - Random Forest Average CV R2: 0.5404
+[2026-06-30 20:18:17] INFO [train.py:70] -  - Extra Trees Average CV R2: 0.5260
+[2026-06-30 20:18:17] INFO [train.py:70] -  - Gradient Boosting Average CV R2: 0.5391
+[2026-06-30 20:18:18] INFO [train.py:70] -  - AdaBoost Average CV R2: 0.4892
+[2026-06-30 20:18:18] INFO [train.py:77] - Training baseline models on the training set...
+[2026-06-30 20:18:18] INFO [train.py:82] -  - Trained Linear Regression
+[2026-06-30 20:18:18] INFO [train.py:82] -  - Trained Ridge Regression
+[2026-06-30 20:18:18] INFO [train.py:82] -  - Trained Lasso Regression
+[2026-06-30 20:18:18] INFO [train.py:82] -  - Trained ElasticNet
+[2026-06-30 20:18:18] INFO [train.py:82] -  - Trained Decision Tree
+[2026-06-30 20:18:19] INFO [train.py:82] -  - Trained Random Forest
+[2026-06-30 20:18:19] INFO [train.py:82] -  - Trained Extra Trees
+[2026-06-30 20:18:20] INFO [train.py:82] -  - Trained Gradient Boosting
+[2026-06-30 20:18:20] INFO [train.py:82] -  - Trained AdaBoost
+[2026-06-30 20:18:20] INFO [train.py:89] - Starting hyperparameter tuning with GridSearchCV...
+[2026-06-30 20:18:20] INFO [train.py:121] - Tuning Random Forest...
+[2026-06-30 20:18:30] INFO [train.py:131] - Best parameters for Random Forest: {'max_depth': 5, 'min_samples_split': 2, 'n_estimators': 200}
+[2026-06-30 20:18:30] INFO [train.py:132] - Best CV R2 for Random Forest: 0.5559
+[2026-06-30 20:18:30] INFO [train.py:121] - Tuning Gradient Boosting...
+[2026-06-30 20:18:36] INFO [train.py:131] - Best parameters for Gradient Boosting: {'learning_rate': 0.01, 'max_depth': 3, 'n_estimators': 200}
+[2026-06-30 20:18:36] INFO [train.py:132] - Best CV R2 for Gradient Boosting: 0.5449
+[2026-06-30 20:18:36] INFO [train.py:121] - Tuning Extra Trees...
+[2026-06-30 20:18:41] INFO [train.py:131] - Best parameters for Extra Trees: {'max_depth': 5, 'min_samples_split': 10, 'n_estimators': 200}
+[2026-06-30 20:18:41] INFO [train.py:132] - Best CV R2 for Extra Trees: 0.5741
+[2026-06-30 20:18:42] INFO [evaluate.py:77] - Generated model comparison table sorted by R2:
+                      Model     MAE      MSE    RMSE      R2  Adjusted_R2    MAPE
+0          Lasso Regression  3.0069  14.0745  3.7516  0.5745       0.4924  5.3729
+1                ElasticNet  3.0165  14.1861  3.7664  0.5711       0.4884  5.3872
+2         Linear Regression  3.0738  14.5040  3.8084  0.5615       0.4770  5.4933
+3          Ridge Regression  3.0702  14.5096  3.8091  0.5613       0.4768  5.4853
+4         Tuned Extra Trees  2.9539  15.3649  3.9198  0.5355       0.4459  5.2241
+5   Tuned Gradient Boosting  3.0849  15.4783  3.9342  0.5320       0.4418  5.4587
+6       Tuned Random Forest  3.0096  16.1640  4.0204  0.5113       0.4171  5.3118
+7             Random Forest  3.0643  17.0154  4.1250  0.4856       0.3864  5.4129
+8                  AdaBoost  3.5081  17.3147  4.1611  0.4765       0.3756  6.3500
+9         Gradient Boosting  3.2090  18.5831  4.3108  0.4382       0.3299  5.6441
+10              Extra Trees  3.2888  20.8305  4.5640  0.3702       0.2488  5.8035
+11            Decision Tree  3.7854  28.8221  5.3686  0.1286      -0.0394  6.6970
+[2026-06-30 20:18:42] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_7_model_comparison_chart.png
+[2026-06-30 20:18:42] INFO [main.py:282] - Selected BEST performing model: Lasso Regression with Test R2 = 0.5745
+[2026-06-30 20:18:42] INFO [train.py:144] - Packaging best model 'Lasso Regression' and preprocessing assets...
+[2026-06-30 20:18:43] INFO [utils.py:60] - Successfully saved artifact to: models\best_model.pkl
+[2026-06-30 20:18:43] INFO [train.py:162] - Complete prediction pack saved successfully to: models\best_model.pkl
+[2026-06-30 20:18:43] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_1_actual_vs_predicted.png
+[2026-06-30 20:18:44] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_2_residual_plot.png
+[2026-06-30 20:18:44] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_3_prediction_error.png
+[2026-06-30 20:18:44] INFO [evaluate.py:122] - Computing learning curve for Lasso Regression...
+[2026-06-30 20:18:45] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_4_learning_curve.png
+[2026-06-30 20:18:45] INFO [evaluate.py:149] - Computing validation curve for Lasso Regression on param 'alpha'...
+[2026-06-30 20:18:46] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_5_validation_curve.png
+[2026-06-30 20:18:46] INFO [evaluate.py:175] - Computing permutation feature importance on test data...
+[2026-06-30 20:18:47] INFO [evaluate.py:32] - Saved evaluation plot: images\eval_6_permutation_importance.png
+[2026-06-30 20:18:47] INFO [main.py:79] - Generating performance report...
+[2026-06-30 20:18:47] INFO [main.py:170] - Saved performance report to: reports\performance_report.md
+[2026-06-30 20:18:47] INFO [main.py:325] - =========================================
+[2026-06-30 20:18:47] INFO [main.py:326] - 🎉 PIPELINE COMPLETED SUCCESSFULLY!
+[2026-06-30 20:18:47] INFO [main.py:327] - =========================================

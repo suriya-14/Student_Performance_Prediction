@@ -1,0 +1,40 @@
+[2026-06-30 19:33:41] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 19:33:44] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 19:33:44] ERROR [predict.py:193] - Error during prediction: 'charmap' codec can't encode character '\U0001f393' in position 0: character maps to <undefined>
+Traceback (most recent call last):
+  File "S:\Student_Performance_Prediction\src\predict.py", line 179, in <module>
+    print("🎓 STUDENT PERFORMANCE PREDICTION RESULT")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Suriya\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f393' in position 0: character maps to <undefined>
+[2026-06-30 19:34:19] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 19:34:22] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 19:35:37] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 19:35:40] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 19:37:05] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 19:37:08] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 20:11:38] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 20:19:30] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 20:21:16] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 20:21:18] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 20:21:31] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 20:21:36] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.1
+[2026-06-30 20:21:37] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.1
+[2026-06-30 20:21:39] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.1
+[2026-06-30 20:21:42] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.1
+[2026-06-30 20:22:49] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 20:23:40] INFO [utils.py:44] - Logging initialized. Logs will be written to reports\predict.log
+[2026-06-30 20:23:43] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 20:23:50] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 20:23:58] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 20:24:00] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.4
+[2026-06-30 20:24:20] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.5
+[2026-06-30 20:24:21] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.0
+[2026-06-30 20:24:24] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.0
+[2026-06-30 20:24:26] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.1
+[2026-06-30 20:24:28] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.1
+[2026-06-30 20:24:32] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 7.1
+[2026-06-30 20:24:34] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 6.9
+[2026-06-30 20:24:37] INFO [predict.py:65] - Simulated Sleep_Hours for input student: 6.9
